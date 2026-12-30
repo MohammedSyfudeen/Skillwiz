@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import AuthenticateSkillsSection from "@/components/authenticate-skills-section";
 import WhyChooseSection from "@/components/why-choose-section";
 import LoginSection from "@/components/login-section";
@@ -9,52 +9,8 @@ import TestimonialsSection from "@/components/testimonials-section";
 import LetterCarousel from "@/components/letter-carousel";
 
 export default function HomePage() {
-  const [scrollStage, setScrollStage] = useState(0);
-  const [isCallCenterVisible, setIsCallCenterVisible] = useState(false);
   const globeRef = useRef<HTMLDivElement>(null);
-  const callCenterRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY < 100) {
-        setScrollStage(0);
-      } else if (scrollY < 400) {
-        setScrollStage(1);
-      } else {
-        setScrollStage(2);
-      }
-    };
-
-    const observerOptions: IntersectionObserverInit = {
-      threshold: 0.2,
-      rootMargin: "-100px",
-    };
-
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry: IntersectionObserverEntry) => {
-        if (entry.target === callCenterRef.current) {
-          setIsCallCenterVisible(entry.isIntersecting);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      handleIntersection,
-      observerOptions
-    );
-
-    if (callCenterRef.current) {
-      observer.observe(callCenterRef.current);
-    }
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   return (
     <div className="min-h-screen bg-white">
@@ -110,26 +66,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Call Center Image - Overlapping the video from top and bottom */}
-        <div
-          ref={callCenterRef}
-          className="absolute w-full h-[60vh]"
-          style={{
-            top: "50vh",
-            zIndex: 2,
-          }}
-        >
-          <Image
-            src="/images/homepage/call-center.png"
-            alt="Call center agents with headsets"
-            width={1920}
-            height={980}
-            className="w-[100vw] h-auto object-cover"
-          />
-        </div>
-
-        {/* SkillKwiz Tag - Positioned below the call center image */}
-        <div className="relative mt-[65vh]" style={{ zIndex: 3 }}>
+        {/* SkillKwiz Tag - Positioned cleanly below the hero video */}
+        <div className="relative mt-8" style={{ zIndex: 3 }}>
           <div className="bg-[#f6c648] text-[#00418d] py-4 px-6 inline-block transform skew-x-12 -ml-4">
             <div className="transform -skew-x-12">
               <h2 className="text-xl font-bold">
