@@ -7,6 +7,7 @@ import WhyChooseSection from "@/components/why-choose-section";
 import LoginSection from "@/components/login-section";
 import TestimonialsSection from "@/components/testimonials-section";
 import LetterCarousel from "@/components/letter-carousel";
+import HeroBackgroundVideo from "@/components/hero-background-video";
 
 export default function HomePage() {
   const globeRef = useRef<HTMLDivElement>(null);
@@ -20,21 +21,13 @@ export default function HomePage() {
         <section
           ref={heroRef}
           className="relative w-full h-[80vh] bg-[#001242] text-white overflow-hidden"
-          style={{ zIndex: 1 }}
+          style={{
+            zIndex: 1,
+            backgroundColor: "#001242",
+          }}
         >
-          {/* Background Video */}
-          <video
-            className="absolute top-0 left-0 w-full h-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/images/homepage/banner_video_poster.jpg"
-          >
-            <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          {/* Zero-flash Background Video */}
+          <HeroBackgroundVideo />
 
           <div className="max-w-7xl mx-auto px-6 py-8 relative z-10 h-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full">
