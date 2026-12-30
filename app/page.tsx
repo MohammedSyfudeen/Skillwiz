@@ -19,7 +19,7 @@ export default function HomePage() {
         {/* Video Section at the top */}
         <section
           ref={heroRef}
-          className="relative w-full h-[80vh] text-white overflow-hidden"
+          className="relative w-full h-[80vh] bg-[#001242] text-white overflow-hidden"
           style={{ zIndex: 1 }}
         >
           {/* Background Video */}
@@ -29,6 +29,8 @@ export default function HomePage() {
             muted
             loop
             playsInline
+            preload="auto"
+            poster="/images/homepage/banner_video_poster.jpg"
           >
             <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
